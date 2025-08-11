@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conecta+ - Plataforma para Adultos Mayores</title>
+  <style>
+    /* Paleta elegante: negro, beige, blanco, dorado suave */
+    :root {
+      --color-bg: #faf8f5; /* beige muy claro */
+      --color-primary: #1a1a1a; /* negro suave */
+      --color-secondary: #3c3c3c; /* gris oscuro */
+      --color-accent: #b99b6b; /* dorado suave */
+      --color-text: #1a1a1a;
+      --color-white: #ffffff;
+      --color-button: #b99b6b;
+      --color-button-hover: #997f4c;
+      --color-border: #e3dfd7;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      width: 100%;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+
+    /* Logo manos corazón dorado */
+    .logo svg {
+      width: 50px;
+      height: 50px;
+      fill: var(--color-accent);
+      filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.3));
+    }
+
+    main {
+      max-width: 900px;
+      padding: 2rem 2rem 3rem 2rem;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: var(--color-white);
+      margin: 2rem auto;
+      border-radius: 14px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+      min-height: 600px;
+    }
+
+    /* Landing */
+    #landing {
+      text-align: center;
+      color: var(--color-primary);
+    }
+    #landing h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    #landing p {
+      font-size: 1.15rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 500;
+      color: var(--color-secondary);
+    }
+    #btnJoin {
+      background-color: var(--color-button);
+      color: var(--color-white);
+      padding: 1rem 3rem;
+      font-size: 1.3rem;
+      border-radius: 30px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(185,155,107,0.4);
+    }
+    #btnJoin:hover {
+      background-color: var(--color-button-hover);
+      box-shadow: 0 6px 20px rgba(153,127,76,0.6);
+    }
+
+    /* Plataforma (oculta inicialmente) */
+    #platform {
+      display: none;
+    }
+
+    /* Navegación tipo pestañas */
+    nav {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background-color: var(--color-border);
+      color: var(--color-primary);
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 140px;
+      justify-content: center;
+      user-select: none;
+    }
+    nav button.active, nav button:hover {
+      background-color: var(--color-button);
+      color: var(--color-white);
+      box-shadow: 0 4px 12px rgba(185,155,107,0.5);
+    }
+
+    /* Contenedores secciones */
+    section.content-section {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+      color: var(--color-secondary);
+    }
+    section.content-section.active {
+      display: block;
+    }
+
+    /* Títulos */
+    h2, h3 {
+      color: var(--color-primary);
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    /* Texto */
+    p, ul {
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.8rem;
+      position: relative;
+      font-weight: 500;
+      color: var(--color-secondary);
+    }
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--color-button);
+      font-size: 1.5rem;
+      line-height: 0;
+      top: 5px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      width: 100%;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Fade animation */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Íconos grandes para navegación (usando SVG inline) */
+    .icon {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-label="Logo Conecta+">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+      <title>Manos en corazón</title>
+      <path d="M32 58s-22-12.1-22-29a13 13 0 0126 0 13 13 0 0126 0c0 16.9-22 29-22 29z"/>
+    </svg>
+  </div>
+  Conecta+
+</header>
+
+<main>
+  <!-- Página inicial -->
+  <section id="landing" role="main" aria-label="Página de inicio">
+    <h2>Bienvenidos a Conecta+</h2>
+    <p>
+      Conecta+ es una plataforma diseñada para adultos mayores que busca reducir la soledad y el aburrimiento mediante talleres, actividades recreativas y espacios de socialización tanto en línea como presenciales.
+    </p>
+    <p>
+      Aquí promovemos la interacción social, el aprendizaje y el bienestar para mejorar la calidad de vida de nuestros usuarios.
+    </p>
+    <button id="btnJoin" aria-label="Unirme ahora a Conecta+">Unirme ahora</button>
+  </section>
+
+  <!-- Plataforma oculta inicialmente -->
+  <section id="platform" aria-label="Plataforma Conecta+" tabindex="0">
+    <nav aria-label="Menú principal">
+      <button class="tab-btn active" data-tab="conversaciones" aria-selected="true" aria-controls="conversaciones" role="tab" id="tab-conversaciones">
+        <!-- Icono chat -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Conversaciones
+      </button>
+      <button class="tab-btn" data-tab="talleres" aria-selected="false" aria-controls="talleres" role="tab" id="tab-talleres">
+        <!-- Icono pincel -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19l7-7 2 2-7 7-2-2zM18.5 2.5a2.12 2.12 0 0 1 3 3l-3 3-2-2 3-3zM2 12v3h3l9.28-9.28-3-3L2 12z"/></svg>
+        Talleres
+      </button>
+      <button class="tab-btn" data-tab="cocina" aria-selected="false" aria-controls="cocina" role="tab" id="tab-cocina">
+        <!-- Icono cocina -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19 6h-2l-1-2H8l-1 2H5v2h14z"/></svg>
+        Cocina
+      </button>
+      <button class="tab-btn" data-tab="videollamadas" aria-selected="false" aria-controls="videollamadas" role="tab" id="tab-videollamadas">
+        <!-- Icono cámara -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 7l-7 5 7 5V7zM1 5h16v14H1z"/></svg>
+        Videollamadas
+      </button>
+      <button class="tab-btn" data-tab="recordatorios" aria-selected="false" aria-controls="recordatorios" role="tab" id="tab-recordatorios">
+        <!-- Icono reloj -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Recordatorios
+      </button>
+      <button class="tab-btn" data-tab="pagos" aria-selected="false" aria-controls="pagos" role="tab" id="tab-pagos">
+        <!-- Icono tarjeta de crédito -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Pago
+      </button>
+    </nav>
+
+    <!-- Secciones -->
+    <section id="conversaciones" class="content-section active" role="tabpanel" aria-labelledby="tab-conversaciones" tabindex="0">
+      <h2>Conversaciones</h2>
+      <p>Un espacio para que los adultos mayores puedan conectarse y charlar en grupos o parejas. Aquí fomentamos la amistad y el intercambio de experiencias.</p>
+    </section>
+
+    <section id="talleres" class="content-section" role="tabpanel" aria-labelledby="tab-talleres" tabindex="0">
+      <h2>Talleres</h2>
+      <ul>
+        <li>Talleres de arte y manualidades</li>
+        <li>Clases de música y baile suave</li>
+        <li>Ejercicios de estimulación cognitiva</li>
+        <li>Club de lectura y escritura creativa</li>
+        <li>Sesiones de cocina saludable</li>
+        <li>Actividades físicas adaptadas como yoga y pilates</li>
+        <li>Eventos sociales virtuales y presenciales</li>
+      </ul>
+    </section>
+
+    <section id="cocina" class="content-section" role="tabpanel" aria-labelledby="tab-cocina" tabindex="0">
+      <h2>Cocina</h2>
+      <p>Recetas fáciles y saludables, además de talleres para aprender cocina tradicional y nutritiva, fomentando el cuidado personal y la diversión.</p>
+    </section>
+
+    <section id="videollamadas" class="content-section" role="tabpanel" aria-labelledby="tab-videollamadas" tabindex="0">
+      <h2>Videollamadas</h2>
+      <p>Espacio para organizar videollamadas grupales y privadas, facilitando la comunicación con familiares, amigos y compañeros de talleres.</p>
+    </section>
+
+    <section id="recordatorios" class="content-section" role="tabpanel" aria-labelledby="tab-recordatorios" tabindex="0">
+      <h2>Recordatorios</h2>
+      <p>Recordatorios personalizados para medicamentos, citas médicas, actividades y eventos importantes.</p>
+    </section>
+
+    <section id="pagos" class="content-section" role="tabpanel" aria-labelledby="tab-pagos" tabindex="0">
+      <h2>Pago</h2>
+      <p>Gestión sencilla y segura de suscripciones y pagos para acceder a talleres y actividades exclusivas.</p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Conecta+. Todos los derechos reservados.
+</footer>
+
+<script>
+  const btnJoin = document.getElementById('btnJoin');
+  const landing = document.getElementById('landing');
+  const platform = document.getElementById('platform');
+
+  btnJoin.addEventListener('click', () => {
+    landing.style.display = 'none';
+    platform.style.display = 'block';
+  });
+
+  // Navegación entre pestañas
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.content-section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      sections.forEach(s => s.classList.remove('active'));
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const tabTarget = tab.getAttribute('data-tab');
+      document.getElementById(tabTarget).classList.add('active');
+      document.getElementById(tabTarget).focus();
+    });
+  });
+</script>
+
+</body>
+</html>
